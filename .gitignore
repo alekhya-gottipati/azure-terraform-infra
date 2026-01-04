@@ -1,0 +1,15 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Sensitive
+*.pem
+*.key
+.env
+
+# OS / Editor
+.vscode/
+.DS_Store
+
