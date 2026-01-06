@@ -9,6 +9,15 @@ resource "azurerm_network_interface" "nic" {
   }
 }
 
+/*
+resource "azurerm_template_deployment" "policy" {
+  name                = "policy-deployment"
+  resource_group_name = azurerm_resource_group.rg.name
+  deployment_mode     = "Incremental"
+  template_body       = file("${path.module}/policy.json")
+}
+*/
+
 module "network" {
   source        = "./modules/network"
   rg_name       = var.rg_name

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "resources": [
+    {
+      "type": "Microsoft.Authorization/policyAssignments",
+      "apiVersion": "2020-09-01",
+      "name": "enforce-tag-policy",
+      "properties": {
+        "displayName": "Enforce Tagging Policy",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/<policyDefinitionID>"
+      }
+    }
+  ]
+}
