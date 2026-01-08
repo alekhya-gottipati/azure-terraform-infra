@@ -1,4 +1,4 @@
-name: Pre-Backup Validation (Mock)
+name: Pre-Backup Validation (Mock)
 
 on:
   workflow_dispatch:
