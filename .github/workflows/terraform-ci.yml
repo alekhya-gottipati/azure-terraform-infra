@@ -1,14 +1,7 @@
-name: Terraform CI (Plan Only)
+name: Terraform CI
 
 on:
-  push:
-    branches:
-      - main
-      - Feature-cloudinfra
-  pull_request:
-    branches:
-      - main
-      - Feature-cloudinfra
+  workflow_dispatch:  # Only manual or webhook trigger
 
 jobs:
   terraform-ci:
@@ -44,3 +37,4 @@ jobs:
         #  az deployment group what-if \
          # --resource-group iac-practice-rg \
           #--template-file policy.json
+ 
