@@ -1,0 +1,20 @@
+name: Pre-Backup Validation (Mock)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 22 * * *'
+
+jobs:
+  pre_backup_checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Run Pre-Backup Validation (Mock)
+        run: |
+          chmod +x scripts/pre-backup-check.sh
+          ./scripts/pre-backup-check.sh

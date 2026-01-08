@@ -8,3 +8,9 @@ variable "nic_id" {
       description = "Network Interface ID for the VM"
   type        = string
 }
+
+variable "environment" {
+  description = "Deployment environment (dev, prod)"
+  type        = string
+  default     = "dev"
+}

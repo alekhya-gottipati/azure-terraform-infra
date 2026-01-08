@@ -10,6 +10,6 @@ terraform {
 
 provider "azurerm" {
   features {}
-  skip_provider_registration = true  # optional, helps avoid errors if no subscription
+  skip_provider_registration = true # optional, helps avoid errors if no subscription
 }
 

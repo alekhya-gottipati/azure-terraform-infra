@@ -19,6 +19,7 @@ resource "azurerm_template_deployment" "policy" {
 */
 
 module "network" {
+  environment   = var.environment
   source        = "./modules/network"
   rg_name       = var.rg_name
   location      = var.location
