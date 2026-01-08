@@ -2,6 +2,9 @@ name: Pre-Backup Validation (Mock)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - Feature-cloudinfra
   schedule:
     - cron: '0 22 * * *'
 
