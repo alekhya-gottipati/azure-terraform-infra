@@ -1,12 +1,7 @@
-name: Pre-Backup Validation (Mock)
+name: Pre-Backup Validation 
 
 on:
-  workflow_dispatch:
-  push:
-    branches:
-      - Feature-cloudinfra
-  schedule:
-    - cron: '0 22 * * *'
+  workflow_dispatch: #Only manual or webhook trigger
 
 jobs:
   pre_backup_checks:
@@ -17,5 +12,5 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v3
 
-      - name: Run Pre-Backup Validation (Mock)
+      - name: Run Pre-Backup Validation 
         run: ./scripts/pre-backup-check.sh
