@@ -3,10 +3,10 @@ set -e
 
 echo "🔹 Starting Pre-Backup Validation"
 
-# Paths to resources
-VM_FILE="../resources/vm.json"
-SQL_FILE="../resources/sql.json"
-BLOB_FOLDER="../resources/blobs"
+# Paths to resources (from repo root)
+VM_FILE="backup/resources/vm.json"
+SQL_FILE="backup/resources/sql.json"
+BLOB_FOLDER="backup/resources/blobs"
 
 # Read VM status
 VM_STATUS=$(jq -r '.status' $VM_FILE)
@@ -42,7 +42,7 @@ fi
 
 echo "✅ SQL validation passed"
 
-# Blob Check
+# Storage Check
 BLOBS_COUNT=$(ls $BLOB_FOLDER | wc -l)
 if [[ "$BLOBS_COUNT" -eq 0 ]]; then
   echo "❌ No blobs found"
@@ -50,4 +50,5 @@ if [[ "$BLOBS_COUNT" -eq 0 ]]; then
 fi
 
 echo "✅ Blob validation passed"
+
 echo "🎉 Pre-Backup Validation PASSED"
