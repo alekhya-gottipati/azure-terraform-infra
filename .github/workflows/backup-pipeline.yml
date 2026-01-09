@@ -4,15 +4,17 @@ on:
   push:
     branches:
       - main
-      -Feature-cloudinfra
-  schedule:
-    - cron: '0 1 * * *'  # daily at 01:00 UTC
-  workflow_dispatch:     # manual trigger from GitHub UI
+      - Feature-cloudinfra
+  workflow_dispatch:
 
 jobs:
   run-backup:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+
+      - name: Set execute permissions
+        run: chmod +x backup/scripts/*.sh
+
       - name: Run Backup Pipeline
         run: bash backup/scripts/backup-pipeline.sh

@@ -11,10 +11,10 @@ echo "🔹 Step 1: Pre-Backup Validation"
 echo "✅ Pre-Backup Validation Passed"
 echo "------------------------------"
 
-# Step 2: Backup
-echo "🔹 Step 2: Backup"
+# Step 2: Simulated Backups
+echo "🔹 Step 2: Simulated Backup"
 ./backup.sh
-echo "✅ Backup Completed"
+echo "✅ Backup Simulation Completed"
 echo "------------------------------"
 
 # Step 3: Backup Health Check

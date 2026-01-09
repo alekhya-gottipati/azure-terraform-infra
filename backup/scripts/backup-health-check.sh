@@ -15,7 +15,7 @@ if [ ! -f ../backups/sql/sql_backup.json ]; then
     exit 1
 fi
 
-# Check Blob backups
+# Check Blob snapshots
 BLOBS_COUNT=$(ls ../backups/blobs | wc -l)
 if [ "$BLOBS_COUNT" -eq 0 ]; then
     echo "❌ Blob backups missing"

@@ -42,7 +42,7 @@ fi
 
 echo "✅ SQL validation passed"
 
-# Storage / Blob Check
+# Blob Check
 BLOBS_COUNT=$(ls $BLOB_FOLDER | wc -l)
 if [[ "$BLOBS_COUNT" -eq 0 ]]; then
   echo "❌ No blobs found"
@@ -50,5 +50,4 @@ if [[ "$BLOBS_COUNT" -eq 0 ]]; then
 fi
 
 echo "✅ Blob validation passed"
-
 echo "🎉 Pre-Backup Validation PASSED"
