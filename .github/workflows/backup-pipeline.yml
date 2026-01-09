@@ -1,0 +1,18 @@
+name: Backup Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      -Feature-cloudinfra
+  schedule:
+    - cron: '0 1 * * *'  # daily at 01:00 UTC
+  workflow_dispatch:     # manual trigger from GitHub UI
+
+jobs:
+  run-backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run Backup Pipeline
+        run: bash backup/scripts/backup-pipeline.sh
