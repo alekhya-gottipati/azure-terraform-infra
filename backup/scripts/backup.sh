@@ -1,23 +1,19 @@
 #!/bin/bash
 set -e
 
+echo "🔹 Step 2: Backup Execution"
 echo "🔹 Starting Simulated Backup"
 
-# Create backup folders
-mkdir -p ../backups/vm
-mkdir -p ../backups/sql
-mkdir -p ../backups/blobs
-
-# Simulate VM backup
-cp ../resources/vm.json ../backups/vm/vm_backup.json
+# VM
+cp backup/resources/vm.json backup/backups/vm/
 echo "✅ VM backup simulated"
 
-# Simulate SQL backup
-cp ../resources/sql.json ../backups/sql/sql_backup.json
+# SQL
+cp backup/resources/sql.json backup/backups/sql/
 echo "✅ SQL backup simulated"
 
-# Simulate Blob snapshots
-cp ../resources/blobs/* ../backups/blobs/
+# Blobs
+cp backup/resources/blobs/* backup/backups/blobs/
 echo "✅ Blob snapshots simulated"
 
 echo "🎉 All backups simulated successfully"
