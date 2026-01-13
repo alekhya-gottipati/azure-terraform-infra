@@ -16,5 +16,9 @@ jobs:
       - name: Set execute permissions
         run: chmod +x backup/scripts/*.sh
 
-      - name: Run Backup Pipeline
-        run: bash backup/scripts/backup-pipeline.sh
+      - name: Pre-Backup Validation
+        run: bash backup/scripts/pre-backup-check.sh
+
+      - name: Backup Execution
+        run: bash backup/scripts/backup.sh
+
