@@ -44,3 +44,5 @@ if [ "$BLOBS_COUNT" -eq 0 ]; then
 fi
 
 echo "✅ Backup health check PASSED"
+
+echo "sample"
