@@ -1,12 +1,11 @@
-variable "rg_name" {}
-variable "location" {}
-variable "vnet_name" {}
-variable "address_space" {}
-variable "subnet_name" {}
-variable "subnet_prefix" {}
-variable "nsg_name" {}
-variable "environment" {
-  description = "Deployment environment (dev, prod)"
-  type        = string
-  default     = "dev"
+variable "vnet_name" {
+  type = string
+}
+
+variable "address_space" {
+  type = list(string)
+}
+
+variable "subnets" {
+  type = map(string)
 }

@@ -1,16 +1,20 @@
-variable "vm_name" {}
-variable "rg_name" {}
-variable "location" {}
-variable "vm_size" {}
-variable "admin_user" {}
-variable "ssh_pub_key" {}
-variable "nic_id" {
-      description = "Network Interface ID for the VM"
-  type        = string
+variable "enable_autoscale" {
+  type    = bool
+  default = false
 }
 
-variable "environment" {
-  description = "Deployment environment (dev, prod)"
-  type        = string
-  default     = "dev"
+variable "min_instances" {
+  type    = number
+  default = 1
 }
+
+variable "max_instances" {
+  type    = number
+  default = 3
+}
+
+# Autoscale policy (simulation)
+# resource "azurerm_monitor_autoscale_setting" "this" {
+#   min = var.min_instances
+#   max = var.max_instances
+# }
