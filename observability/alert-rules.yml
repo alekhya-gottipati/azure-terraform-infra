@@ -1,0 +1,29 @@
+groups:
+  - name: backup-pipeline-alerts
+    rules:
+      - alert: BackupFailure
+        expr: backup_pipeline_success == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Backup pipeline failure detected"
+          description: "One or more backup tasks failed. Check backup logs for details."
+
+      - alert: DRReplicationIssue
+        expr: dr_replication_healthy == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "DR replication issue detected"
+          description: "VM replication to secondary region is unhealthy."
+
+      - alert: HealthCheckFailed
+        expr: prebackup_validation_success == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Pre-backup health check failed"
+          description: "One or more pre-backup validations failed."

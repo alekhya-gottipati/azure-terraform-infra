@@ -1,0 +1,20 @@
+name: DR Pipeline Simulation
+
+on:
+  workflow_dispatch:    # Manual trigger
+  schedule:
+    - cron: '0 23 * * *'  # Daily at 11 PM (example)
+
+jobs:
+  dr_pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Make DR scripts executable
+        run: chmod +x recovery/scripts/*.sh
+
+      - name: Run Disaster Recovery Pipeline (Sample)
+        run: bash recovery/scripts/dr-pipeline.sh
