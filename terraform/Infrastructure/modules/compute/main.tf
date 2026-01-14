@@ -1,4 +1,4 @@
-resource "azurerm_linux_virtual_machine" "vm" {
+ resource "azurerm_linux_virtual_machine" "vm" {
   name                = var.vm_name
   resource_group_name = var.rg_name
   location            = var.location

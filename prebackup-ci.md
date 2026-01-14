@@ -1,21 +1,41 @@
-flowchart TD
-    A[Terraform / ARM Deployment] --> B[Pre-Backup Validation Pipeline]
+# Pre-Backup Validation Pipeline
 
-    B --> |All checks pass| C[Automated Backup Pipeline]
-    B --> |Any check fails| D[Stop Pipeline & Log Errors]
+**Project:** Azure Infrastructure Automation – Backup Readiness  
+**Owner:** Alekhya  
+**Date:** 2026-01-13  
+**Environment:** Azure (VM, SQL DB, Storage)  
+**Pipeline Tool:** GitHub Actions  
 
-    subgraph Pre-Backup Validation Checks
-        B1[Azure Login] 
-        B2[VM Exists & Running] 
-        B3[VM Agent Installed & Ready] 
-        B4[No Failed VM Extensions] 
-        B5[Recovery Services Vault Exists] 
-        B6[Soft Delete Enabled] 
-        B7[Storage Lifecycle Policy Exists] 
-        B8[Optional: SQL DB Reachable]
-    end
+---
 
-    B --> B1 --> B2 --> B3 --> B4 --> B5 --> B6 --> B7 --> B8
+## 1️⃣ Purpose
+The Pre-Backup Validation Pipeline ensures all resources are healthy and ready before executing automated backups.
 
+**Objectives:**
+- Verify VM, SQL, and Storage health and configuration
+- Ensure Recovery Services Vault exists and Soft Delete is enabled
+- Prevent backup jobs from running on unhealthy resources
+- Provide a safe, repeatable, and auditable pre-backup check
 
-    hello how are you alekhya.
+---
+
+## 2️⃣ Validation Checklist
+
+| Check                   | Description                                           |
+|-------------------------|-------------------------------------------------------|
+| Azure login             | Confirms GitHub Actions can authenticate with Azure |
+| VM existence            | Confirms VM exists in target resource group         |
+| VM power state          | VM must be Running                                   |
+| VM agent                | Azure VM Agent installed and Ready                  |
+| VM extensions           | No extensions in failed or not succeeded state      |
+| Recovery Services Vault | Vault exists in target RG                            |
+| Soft Delete             | Soft Delete enabled on Recovery Services Vault      |
+| Storage lifecycle policy| Lifecycle policy exists for snapshots               |
+| Optional: SQL DB        | Database is reachable (optional but recommended)    |
+
+❗ If any check fails, the pipeline stops, and the automated backup stage will not execute.
+
+---
+
+## 3️⃣ Pipeline Structure
+
