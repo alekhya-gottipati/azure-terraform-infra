@@ -1,17 +1,12 @@
-variable "enable_autoscale" {
-  type    = bool
-  default = false
-}
+variable "rg_name" {}
+variable "location" {}
+variable "vm_name" {}
+variable "vm_size" {}
+variable "admin_user" {}
+variable "ssh_pub_key" {}
+variable "subnet_id" {}
+variable "nsg_id" {}
 
-variable "min_instances" {
-  type    = number
-  default = 1
-}
-
-variable "max_instances" {
-  type    = number
-  default = 3
-}
 
 # Autoscale policy (simulation)
 # resource "azurerm_monitor_autoscale_setting" "this" {

@@ -36,3 +36,4 @@ The Backup Pipeline performs VM, SQL, and Blob backups. This is gated by the Pre
 - Simulates and validates backups safely.
 - Provides modular, auditable, and repeatable pipeline.
 - Ready for integration with DR or CI/CD workflows.
+ 
