@@ -1,3 +1,3 @@
-variable "storage_name" {}
 variable "rg_name" {}
 variable "location" {}
+variable "storage_name" {}
